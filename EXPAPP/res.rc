@@ -1,0 +1,45 @@
+#include <windows.h>
+#include "Header.h"
+
+MainMenu MENU
+{
+	POPUP "&Файл"
+	{
+		MENUITEM "&Открыть файл" IDM_OPEN
+			MENUITEM SEPARATOR
+			MENUITEM "В&ыход" IDM_EXIT
+	}
+	POPUP "&Параметры"
+	{
+		MENUITEM "&Цвет графика" IDM_COLOR
+			MENUITEM "&Настройка графика" IDM_SETUP
+	}
+	POPUP "&Справка"
+	{
+		MENUITEM "&О программе" IDM_ABOUT
+	}
+
+}
+
+SetupDialog DIALOG DISCARDABLE 10, 10, 180, 120
+CAPTION "Настройка графика"
+{
+	GROUPBOX "X", IDC_STATIC, 10, 10, 70, 70
+		EDITTEXT IDC_XMIN, 15, 20, 30, 15
+		LTEXT "x min", IDC_STATIC, 50, 20, 20, 15
+		EDITTEXT IDC_XMAX, 15, 40, 30, 15
+		LTEXT "x max", IDC_STATIC, 50, 40, 20, 15
+		EDITTEXT IDC_XSTEP, 15, 60, 30, 15
+		LTEXT "x step", IDC_STATIC, 50, 60, 20, 15
+
+		GROUPBOX "Y", IDC_STATIC, 90, 10, 70, 70
+		EDITTEXT IDC_YMIN, 95, 20, 30, 15
+		LTEXT "y min", IDC_STATIC, 130, 20, 20, 15
+		EDITTEXT IDC_YMAX, 95, 40, 30, 15
+		LTEXT "y max", IDC_STATIC, 130, 40, 20, 15
+		EDITTEXT IDC_YSTEP, 95, 60, 30, 15
+		LTEXT "y step", IDC_STATIC, 130, 60, 20, 15
+
+		DEFPUSHBUTTON "ОК", IDOK, 10, 90, 50, 15
+		PUSHBUTTON "CANCEL", IDCANCEL, 70, 90, 50, 15
+}
